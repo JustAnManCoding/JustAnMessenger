@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7fb">
+  <title>JustAnMessenger</title>
+  <style>
+    :root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#202338;background:#f4f5fa;font-synthesis:none;text-rendering:optimizeLegibility;--purple:#6857e8;--muted:#85899d;--line:#ececf3}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px}.app{width:min(1180px,100%);height:min(790px,calc(100vh - 48px));min-height:560px;background:#fff;border:1px solid #e8e9f1;border-radius:22px;box-shadow:0 24px 70px #30315b18;display:grid;grid-template-columns:310px minmax(0,1fr);overflow:hidden}
+    aside{border-right:1px solid var(--line);display:flex;flex-direction:column;min-width:0}.brand{display:flex;align-items:center;gap:12px;padding:24px 22px 18px;font-size:19px;font-weight:750;letter-spacing:-.4px}.brand-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:13px;background:var(--purple);color:white;font-size:19px}.search-wrap{padding:0 18px 16px}.search{width:100%;border:0;outline:0;background:#f5f5fa;padding:12px 14px;border-radius:12px;font:inherit;font-size:14px}.section-title{padding:5px 22px 10px;color:var(--muted);font-size:11px;font-weight:750;text-transform:uppercase;letter-spacing:1.1px}.contacts{overflow:auto;flex:1;padding:0 10px}.contact{display:flex;align-items:center;gap:12px;width:100%;padding:12px;border:0;border-radius:13px;background:transparent;text-align:left;cursor:pointer;color:inherit;font:inherit}.contact:hover{background:#f8f8fc}.contact.active{background:#f0efff}.avatar{width:44px;height:44px;flex:none;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:20px;position:relative}.online:after{content:"";position:absolute;right:0;bottom:1px;width:10px;height:10px;border:2px solid white;border-radius:50%;background:#32c987}.contact-info{min-width:0;flex:1}.contact-top,.contact-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px}.contact-name{font-weight:650;font-size:14px}.contact-time,.contact-preview{font-size:11px;color:var(--muted)}.contact-preview{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:5px}.unread{min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:var(--purple);color:white;font-size:10px;display:grid;place-items:center}.profile{display:flex;align-items:center;gap:11px;padding:16px 20px;border-top:1px solid var(--line)}.profile .avatar{width:38px;height:38px;font-size:17px}.profile-name{font-size:13px;font-weight:650}.profile-status{font-size:11px;color:var(--muted);margin-top:3px}
+    main{display:flex;flex-direction:column;min-width:0}.chat-header{height:78px;border-bottom:1px solid var(--line);padding:0 27px;display:flex;align-items:center;gap:13px}.chat-header .avatar{width:42px;height:42px}.header-copy{flex:1}.header-copy strong{font-size:15px}.header-copy div{font-size:12px;color:var(--muted);margin-top:4px}.icon-button{width:38px;height:38px;border:0;border-radius:11px;background:transparent;color:#777b91;font-size:19px;cursor:pointer}.icon-button:hover{background:#f5f5fa}.messages{flex:1;overflow:auto;padding:26px clamp(18px,5vw,62px);display:flex;flex-direction:column;gap:16px;background:linear-gradient(#fff,#fdfdff)}.day-label{align-self:center;color:#999cad;font-size:11px;background:#f5f5fa;border-radius:20px;padding:6px 12px;margin:2px 0 7px}.message{max-width:min(75%,480px);display:flex;flex-direction:column;gap:5px}.message.incoming{align-self:flex-start}.message.outgoing{align-self:flex-end;align-items:flex-end}.bubble{padding:12px 15px;border-radius:17px;font-size:14px;line-height:1.5;overflow-wrap:anywhere}.incoming .bubble{background:#f1f1f7;border-bottom-left-radius:5px}.outgoing .bubble{background:var(--purple);color:white;border-bottom-right-radius:5px}.message-time{font-size:10px;color:#a1a3b2;padding:0 4px}.composer-wrap{padding:16px 24px 20px;border-top:1px solid var(--line)}.composer{display:flex;align-items:center;gap:10px;background:#f5f5fa;border-radius:15px;padding:7px}.composer input{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:10px 8px;font:inherit;font-size:14px}.send{border:0;border-radius:11px;background:var(--purple);color:white;padding:11px 17px;font:inherit;font-size:13px;font-weight:650;cursor:pointer}.send:hover{background:#5745d5}.hint{text-align:center;color:#a0a2b0;font-size:10px;margin-top:9px}.empty{margin:auto;text-align:center;color:var(--muted);padding:24px}.empty strong{display:block;color:#44475a;font-size:18px;margin-bottom:8px}
+    @media(max-width:680px){body{padding:0}.app{height:100vh;min-height:0;border:0;border-radius:0;grid-template-columns:88px minmax(0,1fr)}.brand{padding:20px 24px}.brand-name,.section-title,.search-wrap,.contact-info,.profile-copy{display:none}.contacts{padding:0 12px}.contact{justify-content:center;padding:12px 8px}.contact .avatar{width:46px;height:46px}.profile{justify-content:center;padding:14px 8px}.chat-header{padding:0 14px}.chat-header .icon-button:first-of-type{display:none}.composer-wrap{padding:12px}.send{padding:11px 13px}.messages{padding:20px 15px}.message{max-width:88%}}
+    @media(max-width:420px){.app{grid-template-columns:64px minmax(0,1fr)}.brand{padding:17px 13px}.brand-icon{width:38px}.contacts{padding:0 6px}.contact{padding:10px 3px}.chat-header{gap:9px}.chat-header .icon-button{width:31px}.composer input{font-size:13px}}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside aria-label="Chats">
+      <div class="brand"><div class="brand-icon" aria-hidden="true">✉</div><span class="brand-name">JustAnMessenger</span></div>
+      <div class="search-wrap"><input id="search" class="search" type="search" placeholder="Search chats…" aria-label="Search chats"></div>
+      <div class="section-title">Messages</div>
+      <div id="contacts" class="contacts" role="list"></div>
+      <div class="profile"><div class="avatar" style="background:#e8a56e">🙂</div><div class="profile-copy"><div class="profile-name">You</div><div class="profile-status">Available</div></div></div>
+    </aside>
+    <main>
+      <header class="chat-header"><div id="chatAvatar" class="avatar"></div><div class="header-copy"><strong id="chatName"></strong><div id="chatStatus"></div></div><button class="icon-button" id="addChat" title="Add a chat" aria-label="Add a chat">＋</button><button class="icon-button" id="about" title="About" aria-label="About this demo">ⓘ</button></header>
+      <section id="messages" class="messages" aria-live="polite" aria-label="Conversation"></section>
+      <div class="composer-wrap"><form id="composer" class="composer"><button type="button" class="icon-button" id="emoji" aria-label="Add a smile">☺</button><input id="messageInput" autocomplete="off" placeholder="Write a message…" aria-label="Write a message"><button class="send" type="submit">Send&nbsp; ➤</button></form><div class="hint">JustAnMessenger · messages are saved in this browser</div></div>
+    </main>
+  </div>
+  <script>
+    const starterChats = [
+      {id:'sam',name:'Sam Rivera',emoji:'🧑🏽‍🦱',color:'#e99a83',online:true,unread:0,messages:[{text:'Hey! How are you doing?',mine:false,time:'10:24 AM'},{text:'Doing great, thanks! What are you up to?',mine:true,time:'10:26 AM'},{text:'Want to grab coffee this weekend? ☕',mine:false,time:'10:27 AM'}]},
+      {id:'jordan',name:'Jordan Lee',emoji:'👩🏻‍💻',color:'#9b8bea',online:true,unread:2,messages:[{text:'I sent you the photos from yesterday!',mine:false,time:'Yesterday'}]},
+      {id:'taylor',name:'Taylor Morgan',emoji:'🧑🏼',color:'#69b8a4',online:false,unread:0,messages:[{text:'That sounds like a plan 🎉',mine:false,time:'Yesterday'}]},
+      {id:'alex',name:'Alex Chen',emoji:'🧔🏻',color:'#e3b65e',online:false,unread:0,messages:[{text:'See you soon!',mine:false,time:'Monday'}]},
+      {id:'casey',name:'Casey Brooks',emoji:'👩🏾',color:'#e47e9c',online:true,unread:0,messages:[{text:'Thanks for your help 😊',mine:false,time:'Sunday'}]}
+    ];
+    let chats;
+    try { chats=JSON.parse(localStorage.getItem('jam-chats')) || starterChats; } catch { chats=starterChats; }
+    let activeId=chats[0]?.id;
+    const $=id=>document.getElementById(id);
+    function save(){localStorage.setItem('jam-chats',JSON.stringify(chats))}
+    function active(){return chats.find(c=>c.id===activeId)}
+    function renderContacts(){
+      const term=$('search').value.toLowerCase();
+      $('contacts').innerHTML='';
+      chats.filter(c=>c.name.toLowerCase().includes(term)).forEach(c=>{
+        const last=c.messages.at(-1);
+        const button=document.createElement('button'); button.className='contact'+(c.id===activeId?' active':''); button.setAttribute('role','listitem');button.setAttribute('aria-label',`${c.name}${c.unread?`, ${c.unread} unread`:''}`);
+        button.innerHTML=`<div class="avatar ${c.online?'online':''}" style="background:${c.color}">${c.emoji}</div><div class="contact-info"><div class="contact-top"><span class="contact-name"></span><span class="contact-time"></span></div><div class="contact-bottom"><span class="contact-preview"></span>${c.unread?`<span class="unread">${c.unread}</span>`:''}</div></div>`;
+        button.querySelector('.contact-name').textContent=c.name;button.querySelector('.contact-time').textContent=last?.time||'';button.querySelector('.contact-preview').textContent=last?`${last.mine?'You: ':''}${last.text}`:'Start a conversation';button.onclick=()=>{activeId=c.id;c.unread=0;save();render()};$('contacts').append(button);
+      });
+    }
+    function renderMessages(){
+      const c=active();if(!c)return;$('chatAvatar').textContent=c.emoji;$('chatAvatar').style.background=c.color;$('chatAvatar').classList.toggle('online',c.online);$('chatName').textContent=c.name;$('chatStatus').textContent=c.online?'● Online':'Last seen recently';$('chatStatus').style.color=c.online?'#32b981':'';
+      const box=$('messages');box.innerHTML='<div class="day-label">Today</div>';
+      c.messages.forEach(m=>{const row=document.createElement('div');row.className='message '+(m.mine?'outgoing':'incoming');const bubble=document.createElement('div');bubble.className='bubble';bubble.textContent=m.text;const time=document.createElement('span');time.className='message-time';time.textContent=m.time;row.append(bubble,time);box.append(row)});box.scrollTop=box.scrollHeight;
+    }
+    function render(){renderContacts();renderMessages()}
+    $('composer').addEventListener('submit',event=>{event.preventDefault();const input=$('messageInput'),text=input.value.trim(),c=active();if(!text||!c)return;c.messages.push({text,mine:true,time:new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})});input.value='';save();render()});
+    $('search').addEventListener('input',renderContacts);
+    $('emoji').addEventListener('click',()=>{$('messageInput').value+='😊';$('messageInput').focus()});
+    $('addChat').addEventListener('click',()=>{const name=prompt('Who would you like to message?');if(!name?.trim())return;const clean=name.trim();let c=chats.find(x=>x.name.toLowerCase()===clean.toLowerCase());if(!c){c={id:crypto.randomUUID?.()||String(Date.now()),name:clean,emoji:'🙂',color:'#8c83e8',online:false,unread:0,messages:[]};chats.unshift(c)}activeId=c.id;save();render()});
+    $('about').addEventListener('click',()=>alert('JustAnMessenger is a simple browser-based demo. Your chats are stored only in this browser; this version does not send messages over the internet.'));
+    render();
+  </script>
+</body>
+</html>
